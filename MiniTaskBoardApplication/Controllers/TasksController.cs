@@ -1,5 +1,6 @@
 ﻿using Asp.Versioning;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MiniTaskBoardApplication.Application.Core.Tasks.Command;
 using MiniTaskBoardApplication.Application.Core.Tasks.Query;
@@ -11,6 +12,8 @@ namespace MiniTaskBoardApplication.API.Controllers
     [Route("api/v{version:apiVersion}/tasks")]
     [ApiVersion("1.0")]
     [Tags("Tasks")]
+    [Authorize(Roles = "User")]
+
     public class TasksController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -21,7 +24,7 @@ namespace MiniTaskBoardApplication.API.Controllers
         }
 
         // GET: api/v1.0/tasks
-        [HttpGet]
+        [HttpGet("GetAllTask")]
         public async Task<IActionResult> Get()
         {
             var result = await _mediator.Send(new GetAllTasksQuery());
@@ -29,7 +32,7 @@ namespace MiniTaskBoardApplication.API.Controllers
         }
 
         // POST: api/v1.0/tasks
-        [HttpPost("create")]
+        [HttpPost("CreateTask")]
         public async Task<IActionResult> Create([FromBody] CreateTaskCommand command)
         {
             var taskId = await _mediator.Send(command);
@@ -41,7 +44,7 @@ namespace MiniTaskBoardApplication.API.Controllers
             );
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("GetTaskById/{id}")]
         public async Task<IActionResult> GetById(int id)
         {
             var result = await _mediator.Send(new GetTaskByIdQuery(id));
@@ -54,8 +57,7 @@ namespace MiniTaskBoardApplication.API.Controllers
             return Ok(result);
         }
 
-        [HttpPatch("patchTask/{id}")]
-        //[Authorize(Roles = "Admin")]
+        [HttpPatch("PatchTask/{id}")]
         public async Task<IActionResult> Patch(int id, [FromBody] TaskCreateDto dto)
         {
             var response = await _mediator.Send(new UpdateTaskCommand
@@ -67,7 +69,7 @@ namespace MiniTaskBoardApplication.API.Controllers
             return Ok(response);
         }
 
-        [HttpGet("summary")]
+        [HttpGet("GetSummary")]
         public async Task<IActionResult> GetSummaryBoard()
         {
             var result = await _mediator.Send(new GetSummaryBoardQuery());

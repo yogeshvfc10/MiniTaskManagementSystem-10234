@@ -8,7 +8,6 @@ namespace MiniTaskBoardApplication.Application.DTO.Tasks
 {
     public class TaskDto
     {
-        //public int Id { get; set; }
         public string TicketNo { get; set; } = default!;
         public string WorkType { get; set; } = default!;
         public string Description { get; set; } = default!;

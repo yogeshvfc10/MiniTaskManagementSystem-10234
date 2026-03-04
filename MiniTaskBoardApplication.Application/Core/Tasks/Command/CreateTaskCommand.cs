@@ -10,7 +10,7 @@ namespace MiniTaskBoardApplication.Application.Core.Tasks.Command
 {
     public class CreateTaskCommand : IRequest<int>
     {
-        public TaskCreateDto Task { get; set; } = default!;  // ✅ PROPERTY
+        public TaskCreateDto Task { get; set; } = default!;  
     }
 }
 

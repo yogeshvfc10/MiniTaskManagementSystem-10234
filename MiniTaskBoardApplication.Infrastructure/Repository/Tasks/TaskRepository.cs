@@ -64,9 +64,6 @@ namespace MiniTaskBoardApplication.Infrastructure.Repository.Tasks
             return board;
         }
 
-        // ---------------------------
-        // Helper Method
-        // ---------------------------
         private string GetInitials(string name)
         {
             return string.Join("",

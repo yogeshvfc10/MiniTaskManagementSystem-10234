@@ -3,13 +3,13 @@ using MiniTaskBoardApplication.Application.DTO.Auth;
 
 namespace MiniTaskBoardApplication.Application.Core.Auth.Commands
 {
-    public class RegisterCommand : IRequest<AuthResponse>                           // Request Object
+    public class RegisterCommand : IRequest<AuthResponse>                          
     {
-        public string Username { get; }                                             // Properties
-        public string Email { get; }                                                // Properties
-        public string Password { get; }                                             // Properties
+        public string Username { get; }                                            
+        public string Email { get; }                                                
+        public string Password { get; }                                            
 
-        public RegisterCommand(string username, string email, string password)      // Constructor, Its job is to initialize (set) values of the class properties
+        public RegisterCommand(string username, string email, string password)      
         {
             Username = username;
             Email = email;
