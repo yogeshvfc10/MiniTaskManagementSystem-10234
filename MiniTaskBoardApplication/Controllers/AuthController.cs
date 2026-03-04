@@ -8,15 +8,15 @@ using MiniTaskBoardApplication.Application.DTO.Auth;
 namespace MiniTaskBoardApplication.API.Controllers
 {
     [ApiController]
-    [Route("api/v{version:apiVersion}/auth")]                                                                  // Base URL route with API versioning    
-    [ApiVersion("1.0")]                                                                                             // Marks this as version 1.0 of the API
+    [Route("api/v{version:apiVersion}/auth")]                                                                  
+    [ApiVersion("1.0")]                                                                                             
     [Tags("Auth")]
-    [AllowAnonymous]                                                                                                // Allows requests without authentication by default
+    [AllowAnonymous]                                                                                               
     public class AuthController : ControllerBase
     {
-        private readonly IMediator _mediator;                                                                       // Dependency Injection
+        private readonly IMediator _mediator;                                                                       
 
-        public AuthController(IMediator mediator)                                                                   // Injected via Constructor
+        public AuthController(IMediator mediator)                                                                   
         {
             _mediator = mediator;
         }
@@ -24,14 +24,14 @@ namespace MiniTaskBoardApplication.API.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register(RegisterRequest dto)
         {
-            var response = await _mediator.Send(new RegisterCommand(dto.Username, dto.Email, dto.Password));        // Accepts a RegisterRequest containing user registration info
+            var response = await _mediator.Send(new RegisterCommand(dto.Username, dto.Email, dto.Password));       
             return Ok(response);
         }
 
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginRequest dto)
         {
-            var response = await _mediator.Send(new LoginCommand(dto.UsernameOrEmail, dto.Password));               // Accepts a LoginRequest Returns login result including JWT tokens
+            var response = await _mediator.Send(new LoginCommand(dto.UsernameOrEmail, dto.Password));             
             return Ok(response);
         }
     }
