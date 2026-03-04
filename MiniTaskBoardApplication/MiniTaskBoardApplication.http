@@ -1,0 +1,6 @@
+@MiniTaskBoardApplication_HostAddress = http://localhost:5160
+
+GET {{MiniTaskBoardApplication_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
